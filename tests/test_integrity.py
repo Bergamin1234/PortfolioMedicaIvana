@@ -29,6 +29,7 @@ def test_files_exist():
         'js/admin.js',
         'js/calendar.js',
         'js/instagram-studio.js',
+        'js/profile-customizer.js',
         'js/auth.js',
         'js/scheduling.js',
         'js/calculators.js',
@@ -102,7 +103,11 @@ def test_html_references():
     assert "instagram-studio.js" in admin_html
     assert "igMetricsModal" in admin_html
     assert "igConnectModal" in admin_html
-    print("✓ Painel administrativo validado com Calendário Completo e Instagram Studio (Views, Analytics & Agendamento).")
+    assert "profileCustomizerForm" in admin_html
+    assert "profPhotoFileInput" in admin_html
+    assert "profile-customizer.js" in admin_html
+    assert "profile-customizer.js" in html
+    print("✓ Painel administrativo e site validados com Calendário, Instagram Studio e Personalizador de Perfil/Foto.")
 
 if __name__ == '__main__':
     print("Iniciando testes de integridade...")

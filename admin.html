@@ -40,7 +40,7 @@
        ========================================================================== -->
   <aside class="admin-sidebar" id="adminSidebar">
     <div class="admin-sidebar-header">
-      <img src="assets/img/avatar-doctor.svg" alt="Dra. Ivana Bergamin" class="admin-brand-crest">
+      <img src="assets/img/avatar-doctor.svg" alt="Dra. Ivana Bergamin" class="admin-brand-crest" style="cursor: pointer;" title="Clique para personalizar foto e perfil" onclick="switchTab('tab-config')">
       <div>
         <div class="admin-sidebar-title">Dra. Ivana Bergamin</div>
         <div class="admin-sidebar-crm">CRM/AC 3484 • MFC</div>
@@ -92,8 +92,8 @@
       </li>
       <li class="admin-nav-item">
         <button data-tab="tab-config">
-          <span>⚙️</span>
-          <span>Meu Contato & Agenda</span>
+          <span>👤</span>
+          <span>Personalizar Perfil</span>
         </button>
       </li>
     </ul>
@@ -314,11 +314,11 @@
         <div class="ig-studio-header">
           <div class="ig-profile-identity">
             <div class="ig-avatar-ring">
-              <img src="assets/img/avatar-doctor.svg" alt="@ivanaabergamin">
+              <img src="assets/img/avatar-doctor.svg" alt="@ivanaabergamin" id="igStudioAvatar">
             </div>
             <div>
               <h3 class="ig-handle-title">
-                <span>@ivanaabergamin</span>
+                <span id="igStudioHandleText">@ivanaabergamin</span>
                 <span class="ig-verified-pill">🩺 Instagram Studio • CRM/AC 3484</span>
               </h3>
               <p class="ig-handle-sub" id="igHeaderFollowers">Carregando métricas do perfil...</p>
@@ -552,7 +552,7 @@
               <div class="ig-phone-preview">
                 <div class="ig-phone-topbar">
                   <div class="ig-phone-user">
-                    <img src="assets/img/avatar-doctor.svg" alt="@ivanaabergamin">
+                    <img src="assets/img/avatar-doctor.svg" alt="@ivanaabergamin" id="igPreviewAvatar">
                     <div>
                       <strong style="font-size:0.84rem; display:block; line-height:1.1;">ivanaabergamin</strong>
                       <span style="font-size:0.7rem; color:var(--admin-text-muted);" id="igPreviewScheduleMeta">Prévia em tempo real</span>
@@ -812,10 +812,131 @@
       </section>
 
       <!-- ======================================================================
-           ABA 5: MEU CONTATO & HORÁRIOS
+           ABA 5: PERSONALIZAR PERFIL, FOTO DO SITE & CONTATO OFICIAL
            ====================================================================== -->
       <section class="admin-view-tab" id="tab-config">
-        <div class="panel-card" style="max-width: 720px;">
+        <!-- CARD 1: PERSONALIZAÇÃO DO PERFIL E FOTO DO SITE -->
+        <div class="panel-card" style="margin-bottom: 1.25rem;">
+          <div class="panel-card-header">
+            <div>
+              <h3 class="panel-card-title">👤 Personalizar Perfil & Foto do Site</h3>
+              <p class="panel-card-sub">Altere sua foto de perfil (aparece na capa do site, no painel e no Instagram Studio), bio, nome e cor de destaque.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">🌐 Ver no Site ↗</a>
+              <button type="button" class="btn-mini" onclick="ProfileCustomizer.resetAllProfileDefaults()">🔄 Restaurar Padrão</button>
+            </div>
+          </div>
+
+          <form id="profileCustomizerForm">
+            <input type="hidden" id="profAccentTheme" value="sapphire">
+            <div class="profile-editor-grid">
+              <!-- Coluna Esquerda: Foto de Perfil & Enquadramento -->
+              <div class="profile-avatar-card">
+                <div class="profile-avatar-ring">
+                  <img src="assets/img/avatar-doctor.svg" alt="Prévia da foto de perfil" id="profilePreviewImg">
+                </div>
+                <div style="font-size: 0.78rem; color: var(--admin-text-muted); line-height: 1.4;">
+                  Foto exibida na capa do <strong>site público</strong>, na barra lateral e no <strong>Instagram Studio</strong>.
+                </div>
+
+                <label class="btn btn-sm btn-primary" style="width: 100%; justify-content: center; cursor: pointer; margin: 0;">
+                  📸 Escolher Foto (Galeria / PC)
+                  <input type="file" id="profPhotoFileInput" accept="image/*" style="display: none;">
+                </label>
+
+                <div style="width: 100%; display: flex; gap: 0.35rem;">
+                  <input type="url" id="profAvatarUrlInput" class="admin-input" style="font-size: 0.76rem; padding: 0.4rem 0.6rem;" placeholder="Ou cole URL da foto...">
+                  <button type="button" class="btn-mini" onclick="ProfileCustomizer.applyUrlPreview()" title="Carregar URL">OK</button>
+                </div>
+
+                <div class="admin-field" style="width: 100%; margin: 0; text-align: left;">
+                  <label for="profAvatarPosition" style="font-size: 0.74rem;">Enquadramento da Foto</label>
+                  <select id="profAvatarPosition" class="admin-select" style="font-size: 0.78rem; padding: 0.4rem 0.6rem;">
+                    <option value="center top">Topo (ideal para retrato)</option>
+                    <option value="center center">Centralizado</option>
+                    <option value="center bottom">Base</option>
+                  </select>
+                </div>
+
+                <button type="button" class="cal-mini-action" style="width: 100%; justify-content: center;" onclick="ProfileCustomizer.restoreDefaultAvatar()">
+                  👩‍⚕️ Usar Avatar 2D Padrão
+                </button>
+              </div>
+
+              <!-- Coluna Direita: Dados do Perfil & Tema -->
+              <div>
+                <div class="form-row-2">
+                  <div class="admin-field">
+                    <label for="profDisplayName">Nome de Exibição (Cabeçalho & Painel)</label>
+                    <input type="text" id="profDisplayName" class="admin-input" value="Dra. Ivana Bergamin" required>
+                  </div>
+                  <div class="admin-field">
+                    <label for="profCrm">Registro Profissional (CRM)</label>
+                    <input type="text" id="profCrm" class="admin-input" value="CRM/AC 3484" required>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="admin-field">
+                    <label for="profFullName">Nome Completo</label>
+                    <input type="text" id="profFullName" class="admin-input" value="Dra. Ivana Caroline Silva Bergamin">
+                  </div>
+                  <div class="admin-field">
+                    <label for="profInstagram">Perfil do Instagram</label>
+                    <input type="text" id="profInstagram" class="admin-input" value="@ivanaabergamin">
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="admin-field">
+                    <label for="profRoleBadge">Título / Especialidade no Site</label>
+                    <input type="text" id="profRoleBadge" class="admin-input" value="Médica de Família & Comunidade • Residente COREME/FUNDHACRE">
+                  </div>
+                  <div class="admin-field">
+                    <label for="profUnitName">Unidade Principal</label>
+                    <input type="text" id="profUnitName" class="admin-input" value="USF Luana Freitas">
+                  </div>
+                </div>
+
+                <div class="admin-field">
+                  <label for="profHeroLead">Biografia Curta (Capa do Site)</label>
+                  <textarea id="profHeroLead" class="admin-textarea" rows="3"></textarea>
+                </div>
+
+                <div class="admin-field">
+                  <label>Cor de Destaque do Site & Painel</label>
+                  <div class="prof-color-swatches">
+                    <button type="button" class="prof-color-swatch active" data-theme="sapphire" onclick="ProfileCustomizer.selectAccentUI('sapphire')">
+                      <span class="swatch-dot" style="background: #0284c7;"></span> Azul Safira
+                    </button>
+                    <button type="button" class="prof-color-swatch" data-theme="rose" onclick="ProfileCustomizer.selectAccentUI('rose')">
+                      <span class="swatch-dot" style="background: #db2777;"></span> Rosa Clínico
+                    </button>
+                    <button type="button" class="prof-color-swatch" data-theme="emerald" onclick="ProfileCustomizer.selectAccentUI('emerald')">
+                      <span class="swatch-dot" style="background: #0d9488;"></span> Esmeralda
+                    </button>
+                    <button type="button" class="prof-color-swatch" data-theme="violet" onclick="ProfileCustomizer.selectAccentUI('violet')">
+                      <span class="swatch-dot" style="background: #7c3aed;"></span> Lavanda
+                    </button>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; padding-top: 0.5rem;">
+                  <button type="submit" class="btn btn-primary">💾 Salvar Perfil & Foto do Site</button>
+                  <button type="button" class="cal-mini-action" onclick="ProfileCustomizer.exportProfileBackup()">⬇️ Exportar Backup (.json)</button>
+                  <label class="cal-mini-action" style="cursor: pointer; margin: 0;">
+                    ⬆️ Importar Backup
+                    <input type="file" id="profImportBackupInput" accept=".json,application/json" style="display: none;">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- CARD 2: CONTATO OFICIAL & HORÁRIOS DO WHATSAPP -->
+        <div class="panel-card" style="max-width: 780px;">
           <div class="panel-card-header">
             <div>
               <h3 class="panel-card-title">⚙️ Contato Oficial & Assinatura do WhatsApp</h3>
@@ -1250,5 +1371,6 @@
   <script src="js/admin.js"></script>
   <script src="js/calendar.js"></script>
   <script src="js/instagram-studio.js"></script>
+  <script src="js/profile-customizer.js"></script>
 </body>
 </html>

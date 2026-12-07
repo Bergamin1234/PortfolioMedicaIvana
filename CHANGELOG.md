@@ -4,6 +4,15 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo segui
 
 ---
 
+## [1.4.0] - 2026-12-07
+
+### Adicionado
+- **Personalizador de Perfil & Foto do Site (`js/profile-customizer.js`, `admin.html`, `index.html`, `css/admin.css`):**
+  - Upload de foto real da galeria ou computador com **recorte quadrado e compressão automática em Canvas (512×512)**, opção de colar URL de imagem, ajuste de enquadramento (*Topo*, *Centro*, *Base*) e botão para restaurar o Avatar 2D padrão.
+  - Sincronização instantânea da foto de perfil na **capa do site público (`index.html`)**, na **sidebar do Painel Médico** e no **Instagram Studio**.
+  - Edição completa de nome de exibição, nome completo, CRM, especialidade, unidade principal, `@instagram`, biografia curta do Hero e paleta de cor de destaque (*Azul Safira*, *Rosa Clínico*, *Esmeralda*, *Lavanda*).
+  - Exportação e importação de backup do perfil (`.json`).
+
 ## [1.3.0] - 2026-12-07
 
 ### Adicionado
