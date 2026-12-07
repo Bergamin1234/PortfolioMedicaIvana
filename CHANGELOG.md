@@ -4,6 +4,16 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo segui
 
 ---
 
+## [1.3.0] - 2026-12-07
+
+### Adicionado
+- **Instagram Studio (`admin.html`, `js/instagram-studio.js`, `css/instagram-studio.css`):**
+  - **Dashboard de Analytics & Consulta de Views (`@ivanaabergamin`):** KPIs de Visualizações (Views), Alcance, Taxa de Engajamento e Seguidores com seletor de período (7d / 30d / 90d), gráfico interativo de barras (Views, Alcance e Engajamento), desempenho por formato (*Reels*, *Carrossel*, *Post Feed* e *Story*) e sugestão de melhores horários para postar.
+  - **Agendamento e Criador de Publicações com Prévia Ao Vivo:** suporte a upload de foto/capa, legenda com inserção de assinatura ética **CRM/AC 3484** em 1 clique, pacotes de hashtags médicas, prévia em tempo real estilo celular Instagram e sincronização automática de lembretes no **Meu Calendário** (tag 🩺 Trabalho) e **Google Agenda**.
+  - **Fila de Publicações & Atualização de Views:** filtros (*Todos*, *Agendados*, *Publicados*, *Rascunhos*), botão **Publicar Agora** (copia legenda, publica no feed do site `index.html` e abre o Meta Business Suite) e modal dedicado para atualizar Views, Alcance, Curtidas, Comentários, Salvamentos e Compartilhamentos de cada post.
+  - **Conexão Meta Business Suite & Meta Graph API:** integração opcional com Instagram Business Account ID + Access Token para sincronização real de seguidores e publicações.
+- **Sincronização com Feed Público (`js/instagram-feed.js`):** posts publicados pelo Instagram Studio aparecem automaticamente na vitrine do site público.
+
 ## [1.2.0] - 2026-12-07
 
 ### Adicionado

@@ -24,9 +24,11 @@ def test_files_exist():
         'css/responsive.css',
         'css/admin.css',
         'css/calendar.css',
+        'css/instagram-studio.css',
         'js/main.js',
         'js/admin.js',
         'js/calendar.js',
+        'js/instagram-studio.js',
         'js/auth.js',
         'js/scheduling.js',
         'js/calculators.js',
@@ -95,7 +97,12 @@ def test_html_references():
     assert "IvanaCalendar" in admin_html
     assert "calSyncModal" in admin_html
     assert "calendar.js" in admin_html
-    print("✓ Painel administrativo validado com Calendário Completo, Tags e Sync Google/Celular.")
+    assert "tab-instagram" in admin_html
+    assert "InstagramStudio" in admin_html
+    assert "instagram-studio.js" in admin_html
+    assert "igMetricsModal" in admin_html
+    assert "igConnectModal" in admin_html
+    print("✓ Painel administrativo validado com Calendário Completo e Instagram Studio (Views, Analytics & Agendamento).")
 
 if __name__ == '__main__':
     print("Iniciando testes de integridade...")

@@ -1,0 +1,612 @@
+/* ==========================================================================
+   DRA. IVANA BERGAMIN | INSTAGRAM STUDIO (ANALYTICS, VIEWS & AGENDAMENTO)
+   Design profissional estilo Creator Studio com suporte Dark/Light Mode
+   ========================================================================== */
+
+:root {
+  --ig-grad: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  --ig-pink: #e1306c;
+  --ig-purple: #833ab4;
+  --ig-orange: #f77737;
+  --ig-soft: rgba(225, 48, 108, 0.12);
+  --ig-border: rgba(225, 48, 108, 0.3);
+}
+
+/* Cabeçalho do Instagram Studio */
+.ig-studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ig-studio-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--ig-grad);
+}
+
+.ig-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ig-avatar-ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--ig-grad);
+  flex-shrink: 0;
+}
+
+.ig-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--admin-surface);
+  display: block;
+}
+
+.ig-handle-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ig-verified-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ig-soft);
+  color: var(--ig-pink);
+  border: 1px solid var(--ig-border);
+}
+
+.ig-handle-sub {
+  font-size: 0.8rem;
+  color: var(--admin-text-muted);
+  margin: 0.2rem 0 0;
+}
+
+.ig-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.btn-ig-primary {
+  background: var(--ig-grad);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(225, 48, 108, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-ig-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(225, 48, 108, 0.42);
+}
+
+/* Sub-abas internas do Instagram Studio */
+.ig-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.ig-subtab-btn {
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface-card);
+  color: var(--admin-text-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.15s ease;
+}
+
+.ig-subtab-btn:hover {
+  color: var(--admin-text-main);
+  border-color: var(--ig-pink);
+}
+
+.ig-subtab-btn.active {
+  background: var(--ig-grad);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 3px 12px rgba(225, 48, 108, 0.28);
+}
+
+.ig-subview {
+  display: none;
+}
+
+.ig-subview.active {
+  display: block;
+}
+
+/* KPI Grid de Analytics */
+.ig-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .ig-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .ig-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ig-kpi-card {
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ig-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--admin-text-muted);
+}
+
+.ig-kpi-value {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--admin-text-main);
+  line-height: 1.1;
+}
+
+.ig-kpi-delta {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--admin-success);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Grid de Gráficos e Insights */
+.ig-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .ig-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ig-chart-box {
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 1.2rem;
+}
+
+.ig-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.ig-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.65rem;
+  align-items: end;
+  height: 190px;
+  padding-top: 1.25rem;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.ig-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.ig-bar-val {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+}
+
+.ig-bar-track {
+  width: 100%;
+  max-width: 38px;
+  height: 135px;
+  background: var(--admin-bg);
+  border-radius: 8px 8px 4px 4px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+}
+
+.ig-bar-fill {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--ig-grad);
+  transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 6px;
+}
+
+.ig-bar-fill.metric-reach {
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+}
+
+.ig-bar-fill.metric-eng {
+  background: linear-gradient(180deg, #34d399, #059669);
+}
+
+.ig-bar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--admin-text-muted);
+  padding-bottom: 0.35rem;
+}
+
+/* Breakdown por Formato */
+.ig-format-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ig-format-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ig-format-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--admin-text-main);
+}
+
+.ig-format-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--admin-bg);
+  overflow: hidden;
+}
+
+.ig-format-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ig-grad);
+}
+
+.ig-best-times {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--admin-border);
+}
+
+.ig-time-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.ig-time-chip {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: var(--ig-soft);
+  color: var(--ig-pink);
+  border: 1px solid var(--ig-border);
+}
+
+/* ==========================================================================
+   COMPOSITOR & PRÉVIA AO VIVO ESTILO INSTAGRAM
+   ========================================================================== */
+.ig-composer-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .ig-composer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ig-format-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+@media (max-width: 540px) {
+  .ig-format-picker {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ig-format-btn {
+  border: 1.5px solid var(--admin-border);
+  background: var(--admin-bg);
+  color: var(--admin-text-main);
+  border-radius: 10px;
+  padding: 0.55rem 0.4rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: all 0.15s ease;
+}
+
+.ig-format-btn.active {
+  border-color: var(--ig-pink);
+  background: var(--ig-soft);
+  color: var(--ig-pink);
+}
+
+.ig-hashtag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.ig-hashtag-chip {
+  border: 1px solid var(--admin-border);
+  background: var(--admin-bg);
+  color: var(--admin-text-muted);
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ig-hashtag-chip:hover {
+  border-color: var(--ig-pink);
+  color: var(--ig-pink);
+}
+
+/* Mockup Celular Instagram Preview */
+.ig-phone-preview {
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ig-phone-topbar {
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.ig-phone-user {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ig-phone-user img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--ig-pink);
+}
+
+.ig-phone-media {
+  min-height: 250px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  color: #ffffff;
+}
+
+.ig-phone-media img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.ig-phone-format-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.ig-phone-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem 0.35rem;
+  font-size: 1.15rem;
+}
+
+.ig-phone-caption-box {
+  padding: 0.25rem 1rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--admin-text-main);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   LISTA DE PUBLICAÇÕES (AGENDADAS, RASCUNHOS & PUBLICADAS COM VIEWS)
+   ========================================================================== */
+.ig-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .ig-posts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ig-post-card {
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: border-color 0.15s ease;
+}
+
+.ig-post-card:hover {
+  border-color: var(--ig-pink);
+}
+
+.ig-post-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ig-status-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ig-status-badge.agendado {
+  background: rgba(245, 158, 11, 0.16);
+  color: #f59e0b;
+}
+
+.ig-status-badge.publicado {
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+}
+
+.ig-status-badge.rascunho {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--admin-text-muted);
+}
+
+.ig-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 0.55rem;
+  text-align: center;
+}
+
+.ig-metric-mini strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+}
+
+.ig-metric-mini span {
+  font-size: 0.66rem;
+  color: var(--admin-text-muted);
+  font-weight: 600;
+}
+
+.ig-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--admin-border);
+}

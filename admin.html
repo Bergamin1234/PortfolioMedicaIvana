@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/admin.css">
   <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/instagram-studio.css">
 
   <!-- Autenticação Médica e Guarda de Rota -->
   <script src="js/auth.js"></script>
@@ -53,6 +54,13 @@
           <span>📆</span>
           <span>Meu Calendário</span>
           <span class="admin-nav-badge" id="navCalendarBadge">0</span>
+        </button>
+      </li>
+      <li class="admin-nav-item">
+        <button data-tab="tab-instagram">
+          <span>📸</span>
+          <span>Instagram Studio</span>
+          <span class="admin-nav-badge" id="navIgBadge" style="background: linear-gradient(135deg, #f09433, #dc2743, #bc1888); color: #fff;">0</span>
         </button>
       </li>
       <li class="admin-nav-item">
@@ -295,6 +303,297 @@
             </div>
           </div>
           <iframe id="calGoogleEmbedFrame" class="cal-gcal-embed-frame" title="Google Agenda da Dra. Ivana" loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ABA INSTAGRAM STUDIO: ANALYTICS, VIEWS & AGENDAMENTO DE PUBLICAÇÕES
+           ====================================================================== -->
+      <section class="admin-view-tab" id="tab-instagram">
+        <!-- Cabeçalho do Perfil @ivanaabergamin -->
+        <div class="ig-studio-header">
+          <div class="ig-profile-identity">
+            <div class="ig-avatar-ring">
+              <img src="assets/img/avatar-doctor.svg" alt="@ivanaabergamin">
+            </div>
+            <div>
+              <h3 class="ig-handle-title">
+                <span>@ivanaabergamin</span>
+                <span class="ig-verified-pill">🩺 Instagram Studio • CRM/AC 3484</span>
+              </h3>
+              <p class="ig-handle-sub" id="igHeaderFollowers">Carregando métricas do perfil...</p>
+            </div>
+          </div>
+
+          <div class="ig-header-controls">
+            <select id="igPeriodSelect" class="admin-select" style="width: auto; padding: 0.45rem 0.75rem; font-size: 0.8rem;" onchange="InstagramStudio.setPeriod(this.value)">
+              <option value="7">Últimos 7 dias</option>
+              <option value="30" selected>Últimos 30 dias</option>
+              <option value="90">Últimos 90 dias</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="InstagramStudio.openConnectModal()">
+              🔗 Conectar / Meta API
+            </button>
+            <button type="button" class="btn-ig-primary" onclick="InstagramStudio.resetComposer(); InstagramStudio.setSubView('agendar');">
+              ➕ Agendar Publicação
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-navegação do Instagram Studio -->
+        <div class="ig-subtabs">
+          <button type="button" class="ig-subtab-btn active" data-subview="analytics" onclick="InstagramStudio.setSubView('analytics')">
+            📊 Analytics & Views
+          </button>
+          <button type="button" class="ig-subtab-btn" data-subview="agendar" onclick="InstagramStudio.setSubView('agendar')">
+            ✍️ Agendar / Publicar Post
+          </button>
+          <button type="button" class="ig-subtab-btn" data-subview="fila" onclick="InstagramStudio.setSubView('fila')">
+            📋 Fila & Publicados (<span id="igQueueCountBadge">0</span> agendados)
+          </button>
+          <a href="https://www.instagram.com/ivanaabergamin/" target="_blank" rel="noopener noreferrer" class="ig-subtab-btn" style="text-decoration: none; margin-left: auto;">
+            📸 Abrir @ivanaabergamin ↗
+          </a>
+        </div>
+
+        <!-- SUB-VIEW 1: ANALYTICS & CONSULTA DE VIEWS -->
+        <div class="ig-subview active" id="ig-view-analytics">
+          <!-- KPIs Principais -->
+          <div class="ig-kpi-grid">
+            <div class="ig-kpi-card">
+              <div class="ig-kpi-top"><span>👁️ Visualizações (Views)</span><span>Reels + Feed</span></div>
+              <div class="ig-kpi-value" id="igKpiViews">0</div>
+              <div class="ig-kpi-delta">▲ +24,8% vs período anterior</div>
+            </div>
+            <div class="ig-kpi-card">
+              <div class="ig-kpi-top"><span>📣 Contas Alcançadas</span><span>Alcance Único</span></div>
+              <div class="ig-kpi-value" id="igKpiReach">0</div>
+              <div class="ig-kpi-delta">▲ +18,2% alcance orgânico</div>
+            </div>
+            <div class="ig-kpi-card">
+              <div class="ig-kpi-top"><span>❤️ Taxa de Engajamento</span><span>Qualidade</span></div>
+              <div class="ig-kpi-value" id="igKpiEngRate">0%</div>
+              <div class="ig-kpi-delta" id="igKpiEngTotal">0 interações</div>
+            </div>
+            <div class="ig-kpi-card">
+              <div class="ig-kpi-top"><span>👥 Seguidores</span><span>@ivanaabergamin</span></div>
+              <div class="ig-kpi-value" id="igKpiFollowers">0</div>
+              <div class="ig-kpi-delta" id="igKpiFollowersGrowth">+0 novos</div>
+            </div>
+          </div>
+
+          <!-- Gráfico de Views + Desempenho por Formato -->
+          <div class="ig-analytics-grid">
+            <div class="ig-chart-box">
+              <div class="ig-chart-header">
+                <div>
+                  <h4 style="margin:0; font-size:0.95rem; font-weight:800;">📈 Evolução de Views, Alcance & Engajamento</h4>
+                  <p style="margin:0.15rem 0 0; font-size:0.76rem; color:var(--admin-text-muted);">Distribuição por dia da semana com base nas publicações</p>
+                </div>
+                <div class="cal-view-switcher">
+                  <button type="button" class="cal-view-btn ig-chart-metric-btn active" data-metric="views" onclick="InstagramStudio.setChartMetric('views')">Views</button>
+                  <button type="button" class="cal-view-btn ig-chart-metric-btn" data-metric="reach" onclick="InstagramStudio.setChartMetric('reach')">Alcance</button>
+                  <button type="button" class="cal-view-btn ig-chart-metric-btn" data-metric="engagement" onclick="InstagramStudio.setChartMetric('engagement')">Engaj.</button>
+                </div>
+              </div>
+              <div class="ig-chart-bars" id="igChartBars">
+                <!-- Renderizado via js/instagram-studio.js -->
+              </div>
+            </div>
+
+            <div class="ig-chart-box">
+              <h4 style="margin:0 0 0.85rem; font-size:0.95rem; font-weight:800;">🎬 Desempenho por Formato</h4>
+              <div class="ig-format-list" id="igFormatBreakdown">
+                <!-- Renderizado via js/instagram-studio.js -->
+              </div>
+
+              <div class="ig-best-times">
+                <div style="font-size:0.8rem; font-weight:800; color:var(--admin-text-main);">⏰ Melhores Horários para Postar (Saúde / AC)</div>
+                <div class="ig-time-chips">
+                  <span class="ig-time-chip">Seg 19:30</span>
+                  <span class="ig-time-chip">Qua 12:00</span>
+                  <span class="ig-time-chip">Qui 19:00</span>
+                  <span class="ig-time-chip">Sex 18:30</span>
+                  <span class="ig-time-chip">Dom 11:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Publicações com Consulta de Views -->
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <h3 class="panel-card-title">🏆 Ranking de Publicações por Views</h3>
+                <p class="panel-card-sub">Consulte e atualize views, alcance, curtidas e salvamentos de cada publicação.</p>
+              </div>
+            </div>
+            <div class="ig-posts-grid" id="igTopPostsList">
+              <!-- Renderizado via js/instagram-studio.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2: AGENDAR / CRIAR PUBLICAÇÃO COM PRÉVIA AO VIVO -->
+        <div class="ig-subview" id="ig-view-agendar">
+          <div class="ig-composer-grid">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <div>
+                  <h3 class="panel-card-title">✍️ Agendar Nova Publicação</h3>
+                  <p class="panel-card-sub">Crie o roteiro/legenda com conformidade CFM 2.336/2023 e agende no seu calendário.</p>
+                </div>
+              </div>
+
+              <form id="igComposerForm">
+                <input type="hidden" id="igPostId">
+                <input type="hidden" id="igPostFormat" value="reels">
+
+                <div class="admin-field">
+                  <label>Formato da Publicação</label>
+                  <div class="ig-format-picker">
+                    <button type="button" class="ig-format-btn active" data-format="reels" onclick="InstagramStudio.selectComposerFormat('reels')">
+                      <span>🎬</span><span>Reels</span>
+                    </button>
+                    <button type="button" class="ig-format-btn" data-format="carrossel" onclick="InstagramStudio.selectComposerFormat('carrossel')">
+                      <span>🖼️</span><span>Carrossel</span>
+                    </button>
+                    <button type="button" class="ig-format-btn" data-format="feed" onclick="InstagramStudio.selectComposerFormat('feed')">
+                      <span>📸</span><span>Post Feed</span>
+                    </button>
+                    <button type="button" class="ig-format-btn" data-format="story" onclick="InstagramStudio.selectComposerFormat('story')">
+                      <span>📱</span><span>Story</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="admin-field">
+                    <label for="igPostTitle">Título / Tema do Post *</label>
+                    <input type="text" id="igPostTitle" class="admin-input" required placeholder="Ex: 5 sinais de que seu exame precisa de atenção">
+                  </div>
+                  <div class="admin-field">
+                    <label for="igPostCategory">Categoria</label>
+                    <select id="igPostCategory" class="admin-select">
+                      <option value="Medicina de Família (MFC)">🌱 Medicina de Família (MFC)</option>
+                      <option value="Saúde da Mulher">💗 Saúde da Mulher</option>
+                      <option value="Diagnóstico & Laboratório">🔬 Diagnóstico & Laboratório</option>
+                      <option value="Prevenção Cardiovascular">❤️ Prevenção Cardiovascular</option>
+                      <option value="Saúde Mental">🌿 Saúde Mental</option>
+                      <option value="Educação em Saúde">📋 Educação em Saúde</option>
+                      <option value="Rotina & Bastidores">✨ Rotina & Bastidores</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="admin-field">
+                  <label>Foto / Capa (Opcional — prévia instantânea)</label>
+                  <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <label class="btn btn-sm btn-secondary" style="cursor:pointer; margin:0;">
+                      🖼️ Escolher Imagem / Capa
+                      <input type="file" id="igPostMediaInput" accept="image/*" style="display:none;">
+                    </label>
+                    <button type="button" class="cal-mini-action" onclick="InstagramStudio.clearComposerMedia()">Remover Capa</button>
+                  </div>
+                </div>
+
+                <div class="admin-field">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem; gap:0.5rem; flex-wrap:wrap;">
+                    <label for="igPostCaption" style="margin:0;">Legenda da Publicação *</label>
+                    <button type="button" class="cal-mini-action" onclick="InstagramStudio.appendCFMSignature()">🩺 + Assinatura CRM/AC 3484</button>
+                  </div>
+                  <textarea id="igPostCaption" class="admin-textarea" rows="5" required placeholder="Escreva sua legenda educativa, acolhedora e objetiva..."></textarea>
+                </div>
+
+                <div class="admin-field">
+                  <label for="igPostHashtags">Hashtags</label>
+                  <input type="text" id="igPostHashtags" class="admin-input" placeholder="#MedicinaDeFamilia #DraIvanaBergamin">
+                  <div class="ig-hashtag-chips">
+                    <button type="button" class="ig-hashtag-chip" onclick="InstagramStudio.appendHashtagPack('mfc')">+ Pack MFC</button>
+                    <button type="button" class="ig-hashtag-chip" onclick="InstagramStudio.appendHashtagPack('mulher')">+ Pack Saúde da Mulher</button>
+                    <button type="button" class="ig-hashtag-chip" onclick="InstagramStudio.appendHashtagPack('exames')">+ Pack Exames</button>
+                    <button type="button" class="ig-hashtag-chip" onclick="InstagramStudio.appendHashtagPack('rotina')">+ Pack Rotina & Família</button>
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="admin-field">
+                    <label for="igPostDate">Data de Publicação *</label>
+                    <input type="date" id="igPostDate" class="admin-input" required>
+                  </div>
+                  <div class="admin-field">
+                    <label for="igPostTime">Horário</label>
+                    <input type="time" id="igPostTime" class="admin-input" value="19:30">
+                  </div>
+                  <div class="admin-field">
+                    <label for="igPostStatus">Status</label>
+                    <select id="igPostStatus" class="admin-select">
+                      <option value="agendado">⏰ Agendado</option>
+                      <option value="rascunho">📝 Rascunho</option>
+                      <option value="publicado">✅ Publicado (vai pro Site)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="cal-toggle-patients" style="margin-bottom: 1rem;">
+                  <input type="checkbox" id="igPostSyncCal" checked>
+                  <span>📆 Adicionar lembrete automático no <strong>Meu Calendário</strong> (tag 🩺 Trabalho)</span>
+                </label>
+
+                <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                  <button type="submit" class="btn-ig-primary">✅ Salvar / Agendar Publicação</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="InstagramStudio.resetComposer()">Limpar</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Prévia Ao Vivo no Celular -->
+            <div>
+              <div class="ig-phone-preview">
+                <div class="ig-phone-topbar">
+                  <div class="ig-phone-user">
+                    <img src="assets/img/avatar-doctor.svg" alt="@ivanaabergamin">
+                    <div>
+                      <strong style="font-size:0.84rem; display:block; line-height:1.1;">ivanaabergamin</strong>
+                      <span style="font-size:0.7rem; color:var(--admin-text-muted);" id="igPreviewScheduleMeta">Prévia em tempo real</span>
+                    </div>
+                  </div>
+                  <span style="color:var(--admin-text-muted);">•••</span>
+                </div>
+
+                <div class="ig-phone-media" id="igPreviewMedia">
+                  <!-- Atualizado ao vivo -->
+                </div>
+
+                <div class="ig-phone-actions">
+                  <div style="display:flex; gap:0.85rem;"><span>❤️</span><span>💬</span><span>✈️</span></div>
+                  <span>🔖</span>
+                </div>
+
+                <div class="ig-phone-caption-box" id="igPreviewCaption">
+                  <strong>ivanaabergamin</strong> Prévia da sua legenda...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 3: FILA DE AGENDAMENTOS & PUBLICADOS -->
+        <div class="ig-subview" id="ig-view-fila">
+          <div class="cal-filter-bar">
+            <div class="cal-tag-filters">
+              <button type="button" class="cal-tag-pill ig-status-filter-btn active" data-status="all" onclick="InstagramStudio.setStatusFilter('all')">Todos</button>
+              <button type="button" class="cal-tag-pill ig-status-filter-btn" data-status="agendado" onclick="InstagramStudio.setStatusFilter('agendado')">⏰ Agendados</button>
+              <button type="button" class="cal-tag-pill ig-status-filter-btn" data-status="publicado" onclick="InstagramStudio.setStatusFilter('publicado')">✅ Publicados</button>
+              <button type="button" class="cal-tag-pill ig-status-filter-btn" data-status="rascunho" onclick="InstagramStudio.setStatusFilter('rascunho')">📝 Rascunhos</button>
+            </div>
+            <button type="button" class="btn-ig-primary" onclick="InstagramStudio.resetComposer(); InstagramStudio.setSubView('agendar');">
+              ➕ Nova Publicação
+            </button>
+          </div>
+          <div class="ig-posts-grid" id="igPostsQueueGrid">
+            <!-- Renderizado via js/instagram-studio.js -->
+          </div>
         </div>
       </section>
 
@@ -827,10 +1126,129 @@
     </div>
   </div>
 
+  <!-- ==========================================================================
+       MODAL: ATUALIZAR VIEWS & MÉTRICAS DA PUBLICAÇÃO NO INSTAGRAM
+       ========================================================================== -->
+  <div class="admin-modal-overlay" id="igMetricsModal">
+    <div class="admin-modal-box" style="max-width: 520px;">
+      <div class="panel-card-header">
+        <div>
+          <h3 class="panel-card-title">📊 Atualizar Views & Insights</h3>
+          <p class="panel-card-sub" id="igMetPostTitle">Publicação</p>
+        </div>
+        <button type="button" class="btn-mini" onclick="InstagramStudio.closeMetricsModal()">✕</button>
+      </div>
+      <form id="igMetricsForm">
+        <input type="hidden" id="igMetPostId">
+        <div class="form-row-2">
+          <div class="admin-field">
+            <label for="igMetViews">👁️ Visualizações (Views)</label>
+            <input type="number" id="igMetViews" class="admin-input" min="0" required>
+          </div>
+          <div class="admin-field">
+            <label for="igMetReach">📣 Contas Alcançadas</label>
+            <input type="number" id="igMetReach" class="admin-input" min="0" required>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="admin-field">
+            <label for="igMetLikes">❤️ Curtidas</label>
+            <input type="number" id="igMetLikes" class="admin-input" min="0">
+          </div>
+          <div class="admin-field">
+            <label for="igMetComments">💬 Comentários</label>
+            <input type="number" id="igMetComments" class="admin-input" min="0">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="admin-field">
+            <label for="igMetSaves">🔖 Salvamentos</label>
+            <input type="number" id="igMetSaves" class="admin-input" min="0">
+          </div>
+          <div class="admin-field">
+            <label for="igMetShares">✈️ Compartilhamentos</label>
+            <input type="number" id="igMetShares" class="admin-input" min="0">
+          </div>
+        </div>
+        <div class="admin-field">
+          <label for="igMetUrl">🔗 Link do Post no Instagram (Opcional)</label>
+          <input type="url" id="igMetUrl" class="admin-input" placeholder="https://www.instagram.com/p/...">
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="InstagramStudio.closeMetricsModal()">Cancelar</button>
+          <button type="submit" class="btn-ig-primary">💾 Salvar Métricas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: CONECTAR INSTAGRAM BUSINESS / META GRAPH API & SEGUIDORES
+       ========================================================================== -->
+  <div class="admin-modal-overlay" id="igConnectModal">
+    <div class="admin-modal-box" style="max-width: 580px;">
+      <div class="panel-card-header">
+        <div>
+          <h3 class="panel-card-title">🔗 Conectar @ivanaabergamin & Meta API</h3>
+          <p class="panel-card-sub">Atualize seguidores manualmente ou conecte sua conta Instagram Business via Meta Graph API.</p>
+        </div>
+        <button type="button" class="btn-mini" onclick="InstagramStudio.closeConnectModal()">✕</button>
+      </div>
+
+      <form id="igConnectForm">
+        <div class="cal-sync-card" style="margin-bottom: 1rem;">
+          <h4>1️⃣ Meta Business Suite (Agendamento Oficial Gratuito)</h4>
+          <p>Publique e agende diretamente no Instagram e Facebook pelo painel oficial da Meta.</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="https://business.facebook.com/latest/composer" target="_blank" rel="noopener noreferrer" class="btn-ig-primary" style="font-size:0.78rem; padding:0.45rem 0.85rem;">
+              🚀 Abrir Meta Business Suite ↗
+            </a>
+            <a href="https://www.instagram.com/ivanaabergamin/" target="_blank" rel="noopener noreferrer" class="cal-mini-action">
+              📸 Ver Perfil @ivanaabergamin ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="admin-field">
+            <label for="igCfgFollowers">👥 Seguidores Atuais</label>
+            <input type="number" id="igCfgFollowers" class="admin-input" min="0">
+          </div>
+          <div class="admin-field">
+            <label for="igCfgGrowth">📈 Novos Seguidores (30 dias)</label>
+            <input type="number" id="igCfgGrowth" class="admin-input">
+          </div>
+        </div>
+
+        <div class="cal-sync-card" style="margin-bottom: 1rem;">
+          <h4>2️⃣ Sincronização Automática (Meta Graph API — Opcional)</h4>
+          <p>Se possuir uma conta Instagram Profissional vinculada a uma Página do Facebook, cole o ID da conta e o Token de Acesso para puxar seguidores e posts reais automaticamente.</p>
+          <div class="admin-field" style="margin-bottom:0.5rem;">
+            <label for="igCfgAccountId">Instagram Business Account ID</label>
+            <input type="text" id="igCfgAccountId" class="admin-input" placeholder="Ex: 17841400000000000">
+          </div>
+          <div class="admin-field" style="margin-bottom:0.5rem;">
+            <label for="igCfgAccessToken">Access Token (Meta Graph API)</label>
+            <input type="password" id="igCfgAccessToken" class="admin-input" placeholder="EAAG...">
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="InstagramStudio.syncFromMetaGraphAPI()">
+            🔄 Sincronizar Métricas Reais Agora
+          </button>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="InstagramStudio.closeConnectModal()">Cancelar</button>
+          <button type="submit" class="btn-ig-primary">💾 Salvar Configurações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="printArea" style="display: none;"></div>
 
   <script src="js/main.js"></script>
   <script src="js/admin.js"></script>
   <script src="js/calendar.js"></script>
+  <script src="js/instagram-studio.js"></script>
 </body>
 </html>

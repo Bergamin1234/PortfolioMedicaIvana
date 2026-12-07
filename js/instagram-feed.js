@@ -81,7 +81,37 @@ function initInstagramFeed() {
   const container = document.getElementById('instagramFeedGrid');
   if (!container) return;
 
-  container.innerHTML = instagramPosts.map(post => `
+  // Mescla publicações marcadas como "publicado" no Instagram Studio (admin.html)
+  let displayPosts = [...instagramPosts];
+  try {
+    const rawStudio = localStorage.getItem('dra_ivana_ig_posts_v1');
+    if (rawStudio) {
+      const studioPosts = JSON.parse(rawStudio);
+      if (Array.isArray(studioPosts)) {
+        const publishedStudio = studioPosts
+          .filter((p) => p.status === 'publicado')
+          .map((p) => ({
+            id: p.id,
+            date: p.date ? p.date.split('-').reverse().join('/') : 'Recente',
+            title: p.title,
+            caption: p.caption,
+            category: p.category || 'Educação em Saúde',
+            likes: p.likes || 0,
+            comments: p.comments || 0,
+            badgeColor: p.badgeColor || '#0284c7',
+            icon: p.icon || '📸'
+          }));
+        if (publishedStudio.length > 0) {
+          const existingIds = new Set(publishedStudio.map((p) => p.id));
+          displayPosts = [...publishedStudio, ...instagramPosts.filter((p) => !existingIds.has(p.id))].slice(0, 6);
+        }
+      }
+    }
+  } catch {
+    // mantém posts padrão
+  }
+
+  container.innerHTML = displayPosts.map(post => `
     <div class="card card-hover" style="display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; border-top: 4px solid ${post.badgeColor};">
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
