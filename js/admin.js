@@ -139,6 +139,9 @@ function loadState() {
 
 function persistAppointments() {
   localStorage.setItem('dra_ivana_appointments', JSON.stringify(appointments));
+  if (window.IvanaCalendar && typeof window.IvanaCalendar.refresh === 'function') {
+    window.IvanaCalendar.refresh();
+  }
 }
 
 function persistSentHistory() {
@@ -839,4 +842,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSoapHistory();
   renderTriageInbox();
   renderKPIs();
+  if (window.IvanaCalendar && typeof window.IvanaCalendar.refresh === 'function') {
+    window.IvanaCalendar.refresh();
+  }
 });

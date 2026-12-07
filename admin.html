@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Agenda Dra. Ivana">
   <title>Painel Médico | Dra. Ivana Bergamin (CRM/AC 3484)</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="manifest" href="manifest.json">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +18,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/calendar.css">
 
   <!-- Autenticação Médica e Guarda de Rota -->
   <script src="js/auth.js"></script>
@@ -43,6 +49,13 @@
 
     <ul class="admin-nav-list">
       <li class="admin-nav-item active">
+        <button data-tab="tab-calendario">
+          <span>📆</span>
+          <span>Meu Calendário</span>
+          <span class="admin-nav-badge" id="navCalendarBadge">0</span>
+        </button>
+      </li>
+      <li class="admin-nav-item">
         <button data-tab="tab-quickmsg">
           <span>⚡</span>
           <span>Mensagem Rápida</span>
@@ -106,6 +119,9 @@
       </div>
 
       <div class="admin-header-actions">
+        <button class="btn btn-sm btn-secondary" onclick="switchTab('tab-calendario'); IvanaCalendar.openEventModal();" title="Adicionar evento rápido no calendário">
+          📆 + Evento
+        </button>
         <button class="btn btn-sm btn-primary" onclick="openNewAppointmentModal()">
           + Novo Horário / Retorno
         </button>
@@ -152,9 +168,140 @@
       </div>
 
       <!-- ======================================================================
+           ABA 0: CALENDÁRIO COMPLETO (TRABALHO, FAMÍLIA & CUIDADOS PRÓPRIOS)
+           ====================================================================== -->
+      <section class="admin-view-tab active" id="tab-calendario">
+        <!-- Barra Superior de Navegação e Visualizações -->
+        <div class="cal-top-bar">
+          <div class="cal-nav-group">
+            <button type="button" class="btn-mini" onclick="IvanaCalendar.navigatePeriod(-1)" title="Período anterior">◀</button>
+            <button type="button" class="btn-mini" onclick="IvanaCalendar.goToday()">Hoje</button>
+            <button type="button" class="btn-mini" onclick="IvanaCalendar.navigatePeriod(1)" title="Próximo período">▶</button>
+            <h3 class="cal-month-label" id="calPeriodLabel">Calendário</h3>
+          </div>
+
+          <div class="cal-view-switcher" role="tablist" aria-label="Modo de visualização do calendário">
+            <button type="button" class="cal-view-btn active" data-view="month" onclick="IvanaCalendar.setView('month')">Mês</button>
+            <button type="button" class="cal-view-btn" data-view="week" onclick="IvanaCalendar.setView('week')">Semana</button>
+            <button type="button" class="cal-view-btn" data-view="day" onclick="IvanaCalendar.setView('day')">Dia</button>
+            <button type="button" class="cal-view-btn" data-view="list" onclick="IvanaCalendar.setView('list')">Lista</button>
+          </div>
+
+          <div class="cal-sync-actions">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="IvanaCalendar.openSyncModal()">
+              🔗 Google & Celular
+            </button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="IvanaCalendar.openEventModal()">
+              + Novo Compromisso
+            </button>
+          </div>
+        </div>
+
+        <!-- Faixa de Atalhos Rápidos (1 clique para rotina da Dra. Ivana) -->
+        <div class="cal-quick-strip">
+          <div class="cal-quick-header">
+            <span class="cal-quick-title">⚡ Adicionar Rápido no Dia-a-Dia (1 clique)</span>
+            <span id="calGoogleLinkedBadge" class="cal-tag-badge tag-cuidados" style="display: none;">✓ Google Agenda vinculado</span>
+          </div>
+          <div class="cal-quick-chips" id="calQuickPresets">
+            <!-- Renderizado via js/calendar.js -->
+          </div>
+        </div>
+
+        <!-- Barra de Filtros por Tag + Busca + Toggle de Pacientes -->
+        <div class="cal-filter-bar">
+          <div class="cal-tag-filters">
+            <button type="button" class="cal-tag-pill active" data-tag="all" onclick="IvanaCalendar.setTagFilter('all')">
+              <span>✨ Todos</span>
+              <span class="tag-count" id="calCountAll">0</span>
+            </button>
+            <button type="button" class="cal-tag-pill tag-trabalho" data-tag="trabalho" onclick="IvanaCalendar.setTagFilter('trabalho')">
+              <span class="tag-dot" style="background: var(--tag-trabalho);"></span>
+              <span>🩺 Trabalho</span>
+              <span class="tag-count" id="calCountTrabalho">0</span>
+            </button>
+            <button type="button" class="cal-tag-pill tag-familia" data-tag="familia" onclick="IvanaCalendar.setTagFilter('familia')">
+              <span class="tag-dot" style="background: var(--tag-familia);"></span>
+              <span>💖 Família</span>
+              <span class="tag-count" id="calCountFamilia">0</span>
+            </button>
+            <button type="button" class="cal-tag-pill tag-cuidados" data-tag="cuidados" onclick="IvanaCalendar.setTagFilter('cuidados')">
+              <span class="tag-dot" style="background: var(--tag-cuidados);"></span>
+              <span>🌿 Cuidados Próprios</span>
+              <span class="tag-count" id="calCountCuidados">0</span>
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <input type="text" id="calSearchInput" class="admin-input" style="max-width: 220px; padding: 0.42rem 0.75rem; font-size: 0.82rem;" placeholder="🔍 Buscar compromisso...">
+            <label class="cal-toggle-patients">
+              <input type="checkbox" id="calTogglePatients" checked>
+              <span>Mostrar consultas de pacientes</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Layout Principal: Calendário + Painel do Dia Selecionado -->
+        <div class="cal-main-layout">
+          <div class="cal-board-card" id="calBoardContainer">
+            <!-- Renderizado dinamicamente via js/calendar.js -->
+          </div>
+
+          <aside class="cal-side-panel">
+            <div class="cal-side-header">
+              <div>
+                <h4 class="cal-side-date-title" id="calSideDateTitle">Hoje</h4>
+                <p class="cal-side-date-sub" id="calSideDateSub">Compromissos do dia</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" onclick="IvanaCalendar.openEventModal()">+ Novo</button>
+            </div>
+
+            <div class="cal-event-list" id="calSideEventsList">
+              <!-- Eventos do dia selecionado -->
+            </div>
+
+            <!-- Cartão de Sincronização Rápida com Celular & Google Agenda -->
+            <div class="cal-sync-card">
+              <h4>📱 Sincronizar com Celular & Google</h4>
+              <p>Leve sua rotina de Trabalho, Família e Cuidados Próprios para o Google Agenda, iPhone ou Android.</p>
+              <div class="cal-sync-btn-grid">
+                <button type="button" class="cal-mini-action gcal" style="justify-content:center; padding:0.45rem;" onclick="IvanaCalendar.openSyncModal()">
+                  🔗 Vincular Google
+                </button>
+                <button type="button" class="cal-mini-action" style="justify-content:center; padding:0.45rem;" onclick="IvanaCalendar.exportFullCalendarICS('all')">
+                  ⬇️ Exportar (.ics)
+                </button>
+                <button type="button" class="cal-mini-action" id="calNotifBtn" style="justify-content:center; padding:0.45rem;" onclick="IvanaCalendar.requestBrowserNotifications()">
+                  🔔 Ativar Alertas
+                </button>
+                <button type="button" class="cal-mini-action" style="justify-content:center; padding:0.45rem;" onclick="IvanaCalendar.triggerMobileInstall()">
+                  📲 App no Celular
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Visualização Integrada do Google Agenda (aparece quando vinculado) -->
+        <div class="cal-gcal-embed-box" id="calGoogleEmbedBox" style="display: none;">
+          <div class="panel-card-header" style="margin-bottom: 0;">
+            <div>
+              <h3 class="panel-card-title">📆 Seu Google Agenda Vinculado</h3>
+              <p class="panel-card-sub">Visualização ao vivo integrada à sua conta Google.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">Abrir no Google ↗</a>
+              <button type="button" class="btn-mini" onclick="IvanaCalendar.openSyncModal()">⚙️ Configurar</button>
+            </div>
+          </div>
+          <iframe id="calGoogleEmbedFrame" class="cal-gcal-embed-frame" title="Google Agenda da Dra. Ivana" loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <!-- ======================================================================
            ABA 1: CENTRAL DE MENSAGEM RÁPIDA (RETORNO, DIA MARCADO, MENSAGEM)
            ====================================================================== -->
-      <section class="admin-view-tab active" id="tab-quickmsg">
+      <section class="admin-view-tab" id="tab-quickmsg">
         <div class="quick-msg-grid">
           <!-- COLUNA ESQUERDA: COMPOSITOR INTERATIVO -->
           <div class="panel-card">
@@ -513,9 +660,177 @@
     </div>
   </div>
 
+  <!-- ==========================================================================
+       MODAL: NOVO / EDITAR COMPROMISSO NO CALENDÁRIO
+       ========================================================================== -->
+  <div class="admin-modal-overlay" id="calEventModal">
+    <div class="admin-modal-box" style="max-width: 580px;">
+      <div class="panel-card-header">
+        <h3 class="panel-card-title" id="calEventModalTitle">📆 Novo Compromisso no Calendário</h3>
+        <button type="button" class="btn-mini" onclick="IvanaCalendar.closeEventModal()">✕</button>
+      </div>
+      <form id="calEventForm">
+        <input type="hidden" id="calEvId">
+        <input type="hidden" id="calEvTag" value="trabalho">
+
+        <div class="admin-field">
+          <label>Escolha a Tag (Categoria) *</label>
+          <div class="cal-tag-selector">
+            <button type="button" class="cal-tag-option opt-trabalho selected" data-tag="trabalho" onclick="IvanaCalendar.selectModalTag('trabalho')">
+              <span class="opt-icon">🩺</span>
+              <span class="opt-name">Trabalho</span>
+              <span class="opt-sub">Consultas, USF, plantões</span>
+            </button>
+            <button type="button" class="cal-tag-option opt-familia" data-tag="familia" onclick="IvanaCalendar.selectModalTag('familia')">
+              <span class="opt-icon">💖</span>
+              <span class="opt-name">Família</span>
+              <span class="opt-sub">Maria Alice, marido, lar</span>
+            </button>
+            <button type="button" class="cal-tag-option opt-cuidados" data-tag="cuidados" onclick="IvanaCalendar.selectModalTag('cuidados')">
+              <span class="opt-icon">🌿</span>
+              <span class="opt-name">Cuidados Próprios</span>
+              <span class="opt-sub">Academia, descanso, saúde</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="calEvTitle">Título do Compromisso *</label>
+          <input type="text" id="calEvTitle" class="admin-input" required placeholder="Ex: Academia, Cuidar da Maria Alice, Sair com o Marido, Consulta...">
+        </div>
+
+        <div class="form-row-3">
+          <div class="admin-field">
+            <label for="calEvDate">Data *</label>
+            <input type="date" id="calEvDate" class="admin-input" required>
+          </div>
+          <div class="admin-field">
+            <label for="calEvStart">Início *</label>
+            <input type="time" id="calEvStart" class="admin-input" required value="09:00">
+          </div>
+          <div class="admin-field">
+            <label for="calEvEnd">Término</label>
+            <input type="time" id="calEvEnd" class="admin-input" value="10:00">
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="admin-field">
+            <label for="calEvRecurrence">Repetição</label>
+            <select id="calEvRecurrence" class="admin-select">
+              <option value="none">Não repetir (Único)</option>
+              <option value="daily">🔁 Todos os dias</option>
+              <option value="weekdays">🔁 Seg a Sex (Dias úteis)</option>
+              <option value="weekly">🔁 Toda semana</option>
+              <option value="monthly">🔁 Todo mês</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="calEvReminder">Lembrete no celular</label>
+            <select id="calEvReminder" class="admin-select">
+              <option value="15">🔔 15 min antes</option>
+              <option value="30">🔔 30 min antes</option>
+              <option value="60">🔔 1 hora antes</option>
+              <option value="1440">🔔 1 dia antes</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="calEvLocation">Local</label>
+            <input type="text" id="calEvLocation" class="admin-input" placeholder="Ex: Academia, Casa, USF...">
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="calEvNotes">Observações / Detalhes</label>
+          <textarea id="calEvNotes" class="admin-textarea" rows="2" placeholder="Anotações extras para lembrar na hora..."></textarea>
+        </div>
+
+        <label class="cal-toggle-patients" style="margin-bottom: 1rem;">
+          <input type="checkbox" id="calEvAlsoGoogle">
+          <span>📆 Abrir também no <strong>Google Agenda</strong> ao salvar (sincroniza direto com o celular)</span>
+        </label>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="IvanaCalendar.closeEventModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">✓ Salvar no Calendário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: VINCULAR AO GOOGLE AGENDA & CELULAR (ANDROID / IPHONE)
+       ========================================================================== -->
+  <div class="admin-modal-overlay" id="calSyncModal">
+    <div class="admin-modal-box" style="max-width: 620px;">
+      <div class="panel-card-header">
+        <div>
+          <h3 class="panel-card-title">🔗 Vincular Google Agenda & Celular</h3>
+          <p class="panel-card-sub">Sincronize sua rotina de Trabalho, Família e Cuidados Próprios com o smartphone.</p>
+        </div>
+        <button type="button" class="btn-mini" onclick="IvanaCalendar.closeSyncModal()">✕</button>
+      </div>
+
+      <!-- 1. Vincular conta Google Agenda -->
+      <div class="cal-sync-card" style="margin-bottom: 1rem;">
+        <h4>1️⃣ Exibir seu Google Agenda aqui dentro</h4>
+        <p>Cole seu e-mail do Google (ex: <code>ivana@gmail.com</code>) ou o link de incorporação do Google Agenda para visualizar seus compromissos do Google diretamente abaixo do calendário.</p>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <input type="text" id="calGoogleIdInput" class="admin-input" style="flex: 1; min-width: 220px;" placeholder="Seu e-mail Gmail ou link embed do Google Calendar">
+          <button type="button" class="btn btn-sm btn-primary" onclick="IvanaCalendar.saveGoogleLink()">💾 Vincular</button>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem;">
+          <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener noreferrer" class="cal-mini-action gcal">
+            ⚙️ Abrir Importação no Google Agenda ↗
+          </a>
+          <a href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" class="cal-mini-action">
+            📆 Abrir Google Agenda ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Exportar para Celular / Google / iPhone -->
+      <div class="cal-sync-card" style="margin-bottom: 1rem;">
+        <h4>2️⃣ Exportar Calendário para Celular (iPhone, Android & Google)</h4>
+        <p>Baixe o arquivo universal <code>.ics</code> com todos os eventos ou apenas uma tag. No iPhone/Android basta tocar no arquivo para adicionar todos os compromissos com lembretes automáticos!</p>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="IvanaCalendar.exportFullCalendarICS('all')">⬇️ Exportar Tudo (.ics)</button>
+          <button type="button" class="cal-mini-action" onclick="IvanaCalendar.exportFullCalendarICS('trabalho')">🩺 Só Trabalho</button>
+          <button type="button" class="cal-mini-action" onclick="IvanaCalendar.exportFullCalendarICS('familia')">💖 Só Família</button>
+          <button type="button" class="cal-mini-action" onclick="IvanaCalendar.exportFullCalendarICS('cuidados')">🌿 Só Cuidados</button>
+        </div>
+      </div>
+
+      <!-- 3. Importar do Google / Celular -->
+      <div class="cal-sync-card" style="margin-bottom: 1rem;">
+        <h4>3️⃣ Importar Eventos do Google Agenda / Celular (.ics)</h4>
+        <p>Exporte um arquivo <code>.ics</code> do seu Google Agenda ou iCloud e importe aqui para dentro do sistema.</p>
+        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+          <select id="calImportTagSelect" class="admin-select" style="width: auto; min-width: 170px;">
+            <option value="trabalho">Tag padrão: 🩺 Trabalho</option>
+            <option value="familia">Tag padrão: 💖 Família</option>
+            <option value="cuidados">Tag padrão: 🌿 Cuidados Próprios</option>
+          </select>
+          <label class="btn btn-sm btn-secondary" style="cursor: pointer; margin: 0;">
+            ⬆️ Escolher arquivo .ics
+            <input type="file" id="calImportICSInput" accept=".ics,text/calendar" style="display: none;">
+          </label>
+        </div>
+      </div>
+
+      <!-- 4. Usar como App no Celular -->
+      <div class="cal-sync-card">
+        <h4>4️⃣ Usar como Aplicativo na Tela Inicial do Celular</h4>
+        <p><strong>Android (Chrome):</strong> Toque nos 3 pontinhos (⋮) → <em>"Adicionar à tela inicial"</em>.<br>
+        <strong>iPhone (Safari):</strong> Toque no botão Compartilhar (⬆️) → <em>"Adicionar à Tela de Início"</em>.</p>
+      </div>
+    </div>
+  </div>
+
   <div id="printArea" style="display: none;"></div>
 
   <script src="js/main.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/calendar.js"></script>
 </body>
 </html>

@@ -1,0 +1,861 @@
+/* ==========================================================================
+   DRA. IVANA BERGAMIN | CALENDÁRIO COMPLETO (TRABALHO, FAMÍLIA & CUIDADOS)
+   Design responsivo mobile-first, Dark/Light mode, Tags coloridas & Sync
+   ========================================================================== */
+
+:root {
+  --tag-trabalho: #0ea5e9;
+  --tag-trabalho-bg: rgba(14, 165, 233, 0.14);
+  --tag-trabalho-border: rgba(14, 165, 233, 0.35);
+
+  --tag-familia: #ec4899;
+  --tag-familia-bg: rgba(236, 72, 153, 0.14);
+  --tag-familia-border: rgba(236, 72, 153, 0.35);
+
+  --tag-cuidados: #10b981;
+  --tag-cuidados-bg: rgba(16, 185, 129, 0.14);
+  --tag-cuidados-border: rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="light"] {
+  --tag-trabalho-bg: rgba(2, 132, 199, 0.1);
+  --tag-familia-bg: rgba(219, 39, 119, 0.1);
+  --tag-cuidados-bg: rgba(5, 150, 105, 0.1);
+}
+
+/* Barra superior do Calendário */
+.cal-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cal-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cal-month-label {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+  min-width: 190px;
+  text-align: center;
+  text-transform: capitalize;
+  margin: 0;
+}
+
+.cal-view-switcher {
+  display: inline-flex;
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.cal-view-btn {
+  border: none;
+  background: transparent;
+  color: var(--admin-text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cal-view-btn:hover {
+  color: var(--admin-text-main);
+}
+
+.cal-view-btn.active {
+  background: var(--admin-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
+}
+
+.cal-sync-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Barra de Atalhos Rápidos (Quick-Add 1 clique) */
+.cal-quick-strip {
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cal-quick-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cal-quick-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--admin-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cal-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cal-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-bg);
+  color: var(--admin-text-main);
+  transition: all 0.16s ease;
+}
+
+.cal-preset-chip:hover {
+  transform: translateY(-2px);
+}
+
+.cal-preset-chip.preset-trabalho {
+  border-color: var(--tag-trabalho-border);
+  background: var(--tag-trabalho-bg);
+  color: var(--tag-trabalho);
+}
+
+.cal-preset-chip.preset-familia {
+  border-color: var(--tag-familia-border);
+  background: var(--tag-familia-bg);
+  color: var(--tag-familia);
+}
+
+.cal-preset-chip.preset-cuidados {
+  border-color: var(--tag-cuidados-border);
+  background: var(--tag-cuidados-bg);
+  color: var(--tag-cuidados);
+}
+
+/* Filtros por Tag + Busca */
+.cal-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.cal-tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.cal-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface-card);
+  color: var(--admin-text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cal-tag-pill .tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cal-tag-pill .tag-count {
+  font-size: 0.72rem;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+}
+
+.cal-tag-pill.active {
+  color: #ffffff;
+  border-color: var(--admin-accent);
+  background: var(--admin-accent);
+}
+
+.cal-tag-pill.active .tag-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.cal-tag-pill.tag-trabalho.active {
+  background: var(--tag-trabalho);
+  border-color: var(--tag-trabalho);
+}
+
+.cal-tag-pill.tag-familia.active {
+  background: var(--tag-familia);
+  border-color: var(--tag-familia);
+}
+
+.cal-tag-pill.tag-cuidados.active {
+  background: var(--tag-cuidados);
+  border-color: var(--tag-cuidados);
+}
+
+.cal-toggle-patients {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--admin-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cal-toggle-patients input {
+  accent-color: var(--admin-accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Layout Principal: Grade do Calendário + Painel Lateral do Dia Selecionado */
+.cal-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 1120px) {
+  .cal-main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cal-board-card {
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 1.15rem;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   VISUALIZAÇÃO: MÊS (GRID MENSAL)
+   ========================================================================== */
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.cal-weekday-cell {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--admin-text-muted);
+  padding: 0.35rem 0;
+}
+
+.cal-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-day-cell {
+  min-height: 98px;
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 0.4rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.cal-day-cell:hover {
+  border-color: var(--admin-accent);
+  background: var(--admin-surface-hover);
+}
+
+.cal-day-cell.other-month {
+  opacity: 0.42;
+}
+
+.cal-day-cell.is-today {
+  border-color: var(--admin-accent);
+  box-shadow: inset 0 0 0 1px var(--admin-accent);
+}
+
+.cal-day-cell.is-selected {
+  border-color: var(--admin-accent);
+  background: var(--admin-accent-soft);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.28);
+}
+
+.cal-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.cal-day-num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-day-cell.is-today .cal-day-num {
+  background: var(--admin-accent);
+  color: #ffffff;
+}
+
+.cal-day-add-mini {
+  opacity: 0;
+  border: none;
+  background: transparent;
+  color: var(--admin-accent);
+  font-weight: 900;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0 3px;
+  line-height: 1;
+  transition: opacity 0.15s ease;
+}
+
+.cal-day-cell:hover .cal-day-add-mini {
+  opacity: 1;
+}
+
+.cal-day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.cal-event-pill {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 3px solid transparent;
+  line-height: 1.3;
+}
+
+.cal-event-pill.tag-trabalho {
+  background: var(--tag-trabalho-bg);
+  color: var(--tag-trabalho);
+  border-left-color: var(--tag-trabalho);
+}
+
+.cal-event-pill.tag-familia {
+  background: var(--tag-familia-bg);
+  color: var(--tag-familia);
+  border-left-color: var(--tag-familia);
+}
+
+.cal-event-pill.tag-cuidados {
+  background: var(--tag-cuidados-bg);
+  color: var(--tag-cuidados);
+  border-left-color: var(--tag-cuidados);
+}
+
+.cal-event-pill.is-done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.cal-more-indicator {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--admin-text-muted);
+  padding-left: 4px;
+}
+
+/* ==========================================================================
+   VISUALIZAÇÃO: SEMANA (7 COLUNAS)
+   ========================================================================== */
+.cal-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .cal-week-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cal-week-col {
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 0.65rem;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cal-week-col.is-today {
+  border-color: var(--admin-accent);
+}
+
+.cal-week-col-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--admin-border);
+  cursor: pointer;
+}
+
+.cal-week-dayname {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+}
+
+.cal-week-daynum {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+  margin-top: 2px;
+}
+
+.cal-week-col.is-today .cal-week-daynum {
+  color: var(--admin-accent);
+}
+
+/* ==========================================================================
+   VISUALIZAÇÃO: DIA & LISTA & PAINEL LATERAL
+   ========================================================================== */
+.cal-side-panel {
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cal-side-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.cal-side-date-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.cal-side-date-sub {
+  font-size: 0.78rem;
+  color: var(--admin-text-muted);
+  margin: 0.2rem 0 0;
+}
+
+.cal-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cal-event-card {
+  background: var(--admin-bg);
+  border: 1px solid var(--admin-border);
+  border-left: 4px solid var(--admin-accent);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.16s ease;
+}
+
+.cal-event-card:hover {
+  border-color: var(--admin-accent);
+}
+
+.cal-event-card.tag-trabalho {
+  border-left-color: var(--tag-trabalho);
+}
+
+.cal-event-card.tag-familia {
+  border-left-color: var(--tag-familia);
+}
+
+.cal-event-card.tag-cuidados {
+  border-left-color: var(--tag-cuidados);
+}
+
+.cal-event-card.is-done {
+  opacity: 0.62;
+}
+
+.cal-event-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cal-event-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cal-check-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--admin-border);
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.cal-check-btn.checked {
+  background: var(--admin-success);
+  border-color: var(--admin-success);
+}
+
+.cal-event-card-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--admin-text-main);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.cal-event-card.is-done .cal-event-card-title {
+  text-decoration: line-through;
+}
+
+.cal-tag-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cal-tag-badge.tag-trabalho {
+  background: var(--tag-trabalho-bg);
+  color: var(--tag-trabalho);
+}
+
+.cal-tag-badge.tag-familia {
+  background: var(--tag-familia-bg);
+  color: var(--tag-familia);
+}
+
+.cal-tag-badge.tag-cuidados {
+  background: var(--tag-cuidados-bg);
+  color: var(--tag-cuidados);
+}
+
+.cal-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  color: var(--admin-text-muted);
+}
+
+.cal-event-notes {
+  font-size: 0.78rem;
+  color: var(--admin-text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cal-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--admin-border);
+}
+
+.cal-mini-action {
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface-card);
+  color: var(--admin-text-main);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.55rem;
+  border-radius: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.14s ease;
+}
+
+.cal-mini-action:hover {
+  border-color: var(--admin-accent);
+  color: var(--admin-accent);
+}
+
+.cal-mini-action.gcal {
+  border-color: rgba(66, 133, 244, 0.4);
+  color: #60a5fa;
+}
+
+.cal-mini-action.gcal:hover {
+  background: rgba(66, 133, 244, 0.14);
+}
+
+.cal-mini-action.danger:hover {
+  border-color: var(--admin-danger);
+  color: var(--admin-danger);
+}
+
+/* Caixa vazia */
+.cal-empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--admin-text-muted);
+  font-size: 0.85rem;
+}
+
+.cal-empty-state .empty-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* ==========================================================================
+   PAINEL DE INTEGRAÇÃO GOOGLE AGENDA & CELULAR
+   ========================================================================== */
+.cal-sync-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(236, 72, 153, 0.06));
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cal-sync-card h4 {
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--admin-text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cal-sync-card p {
+  font-size: 0.77rem;
+  color: var(--admin-text-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.cal-sync-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.cal-gcal-embed-box {
+  margin-top: 1.25rem;
+  background: var(--admin-surface-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 1.15rem;
+}
+
+.cal-gcal-embed-frame {
+  width: 100%;
+  height: 520px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-top: 0.85rem;
+}
+
+/* Seletor visual de Tag no Modal */
+.cal-tag-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+@media (max-width: 540px) {
+  .cal-tag-selector {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cal-tag-option {
+  border: 2px solid var(--admin-border);
+  background: var(--admin-bg);
+  border-radius: 12px;
+  padding: 0.7rem 0.6rem;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.15s ease;
+  color: var(--admin-text-main);
+  font-family: inherit;
+}
+
+.cal-tag-option .opt-icon {
+  font-size: 1.35rem;
+}
+
+.cal-tag-option .opt-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.cal-tag-option .opt-sub {
+  font-size: 0.68rem;
+  color: var(--admin-text-muted);
+}
+
+.cal-tag-option.selected.opt-trabalho {
+  border-color: var(--tag-trabalho);
+  background: var(--tag-trabalho-bg);
+}
+
+.cal-tag-option.selected.opt-familia {
+  border-color: var(--tag-familia);
+  background: var(--tag-familia-bg);
+}
+
+.cal-tag-option.selected.opt-cuidados {
+  border-color: var(--tag-cuidados);
+  background: var(--tag-cuidados-bg);
+}
+
+/* Lista Agrupada (View Lista) */
+.cal-list-group {
+  margin-bottom: 1.25rem;
+}
+
+.cal-list-date-heading {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--admin-accent);
+  text-transform: capitalize;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Responsividade Mobile para Grid Mensal */
+@media (max-width: 680px) {
+  .cal-day-cell {
+    min-height: 64px;
+    padding: 0.25rem;
+  }
+
+  .cal-event-pill {
+    font-size: 0;
+    height: 6px;
+    width: 100%;
+    padding: 0;
+    border-left: none;
+    border-radius: 3px;
+  }
+
+  .cal-event-pill.tag-trabalho { background: var(--tag-trabalho); }
+  .cal-event-pill.tag-familia { background: var(--tag-familia); }
+  .cal-event-pill.tag-cuidados { background: var(--tag-cuidados); }
+
+  .cal-month-label {
+    font-size: 1.05rem;
+    min-width: 150px;
+  }
+
+  .cal-sync-btn-grid {
+    grid-template-columns: 1fr;
+  }
+}

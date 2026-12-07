@@ -4,6 +4,24 @@ Todas as mudanças notáveis deste projeto são documentadas neste arquivo segui
 
 ---
 
+## [1.2.0] - 2026-12-07
+
+### Adicionado
+- **Calendário Completo da Dra. Ivana (`admin.html`, `js/calendar.js`, `css/calendar.css`):**
+  - **4 Visualizações interativas:** Mês (grade mensal responsiva), Semana (7 colunas), Dia (foco diário mobile) e Lista (próximos 30 dias agrupados por data).
+  - **Sistema de Tags coloridas com filtros e contadores:**
+    - 🩺 **Trabalho** (Consultas médicas, USF Luana Freitas, plantões, residência MFC — sincronizado automaticamente com a Agenda de Pacientes).
+    - 💖 **Família** (Cuidar da Maria Alice, sair com o marido, compromissos familiares).
+    - 🌿 **Cuidados Próprios** (Academia, treino, skincare, descanso, saúde pessoal).
+  - **Atalhos Rápidos de 1 clique (Quick-Add):** *Academia*, *Cuidar da Maria Alice*, *Sair com o Marido*, *Consulta Médica*, *Plantão / USF* e *Momento Pessoal*.
+  - **Recorrência e Check de Conclusão:** Suporte a eventos únicos, diários, dias úteis (Seg–Sex), semanais e mensais, com marcação de concluído por data.
+  - **Integração com Google Agenda & Celular (Android / iPhone):**
+    - Botão direto **"Google Agenda"** em cada compromisso (com recorrência RRULE e fuso `America/Rio_Branco`).
+    - Exportação individual e completa em formato universal **`.ics`** (com alarmes `VALARM` nativos para Apple Calendar, Android e Google Agenda).
+    - **Importação de arquivos `.ics`** exportados do Google Agenda ou iCloud.
+    - **Vínculo de exibição do Google Agenda** diretamente dentro do painel por e-mail Gmail ou link embed.
+    - Notificações nativas do navegador (`Notification API`) e suporte **PWA** para instalar o calendário na tela inicial do celular.
+
 ## [1.1.0] - 2026-11-19
 
 ### Adicionado

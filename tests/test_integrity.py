@@ -23,8 +23,10 @@ def test_files_exist():
         'css/components.css',
         'css/responsive.css',
         'css/admin.css',
+        'css/calendar.css',
         'js/main.js',
         'js/admin.js',
+        'js/calendar.js',
         'js/auth.js',
         'js/scheduling.js',
         'js/calculators.js',
@@ -81,6 +83,19 @@ def test_html_references():
     assert "https://crbm4.gov.br/" in html
     assert "copyRegistryData" in html
     print("✓ Conteúdo HTML validado com dados institucionais, CRM, CRB e Projetos da Dra. Ivana.")
+
+    # Validar Calendário Completo no painel administrativo
+    admin_path = os.path.join(BASE_DIR, 'admin.html')
+    with open(admin_path, 'r', encoding='utf-8') as f:
+        admin_html = f.read()
+    assert "tab-calendario" in admin_html
+    assert "Trabalho" in admin_html
+    assert "Família" in admin_html
+    assert "Cuidados Próprios" in admin_html
+    assert "IvanaCalendar" in admin_html
+    assert "calSyncModal" in admin_html
+    assert "calendar.js" in admin_html
+    print("✓ Painel administrativo validado com Calendário Completo, Tags e Sync Google/Celular.")
 
 if __name__ == '__main__':
     print("Iniciando testes de integridade...")
