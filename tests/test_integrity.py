@@ -37,6 +37,7 @@ def test_files_exist():
         'js/instagram-feed.js',
         'js/triage-intake.js',
         'js/exams-guide.js',
+        'assets/img/dra-ivana-perfil.jpg',
         'assets/img/avatar-doctor-exact.png',
         'assets/img/avatar-doctor.svg',
         'assets/img/logo-crest.svg',

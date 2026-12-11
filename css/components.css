@@ -288,7 +288,9 @@
 .hero-main-avatar {
   width: 100%;
   max-width: 410px;
-  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
   border-radius: 50%;
   box-shadow: 0 20px 45px rgba(2, 132, 199, 0.24), 0 0 0 5px rgba(56, 189, 248, 0.22);
   transition: transform var(--transition-normal);

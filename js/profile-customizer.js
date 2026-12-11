@@ -11,7 +11,7 @@ window.ProfileCustomizer = (() => {
   const STORAGE_KEY = 'dra_ivana_site_profile_v1';
 
   const DEFAULT_PROFILE = {
-    avatarUrl: 'assets/img/avatar-doctor.svg',
+    avatarUrl: 'assets/img/dra-ivana-perfil.jpg',
     avatarPosition: 'center top',
     displayName: 'Dra. Ivana Bergamin',
     fullName: 'Dra. Ivana Caroline Silva Bergamin',
@@ -74,6 +74,10 @@ window.ProfileCustomizer = (() => {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         currentProfile = { ...DEFAULT_PROFILE, ...JSON.parse(raw) };
+        if (currentProfile.avatarUrl === 'assets/img/avatar-doctor.svg') {
+          currentProfile.avatarUrl = DEFAULT_PROFILE.avatarUrl;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(currentProfile));
+        }
       } else {
         currentProfile = { ...DEFAULT_PROFILE };
       }
@@ -273,7 +277,7 @@ window.ProfileCustomizer = (() => {
     const fileInput = document.getElementById('profPhotoFileInput');
     if (fileInput) fileInput.value = '';
     updateEditorAvatarPreview(draftAvatarUrl, 'center top');
-    notify('👩‍⚕️ Avatar 2D padrão restaurado na prévia. Clique em Salvar para aplicar.', 'info');
+    notify('📸 Foto oficial da Dra. Ivana restaurada na prévia. Clique em Salvar para aplicar.', 'info');
   }
 
   function handleEditorSubmit(e) {
