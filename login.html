@@ -2,9 +2,16 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dra. Ivana">
   <title>Login Administrativo | Dra. Ivana Bergamin (CRM/AC 3484)</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
   
   <!-- Fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +22,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/pwa.css">
 
   <!-- Vercel Web Analytics -->
   <script>
@@ -371,6 +379,10 @@
     </a>
 
     <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <button type="button" class="pwa-install-btn" data-pwa-install aria-label="Baixar aplicativo">
+        <span aria-hidden="true">📲</span>
+        <span>Baixar App</span>
+      </button>
       <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Alternar tema">
         🌙
       </button>
@@ -544,5 +556,6 @@
       });
     });
   </script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

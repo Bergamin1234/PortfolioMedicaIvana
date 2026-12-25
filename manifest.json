@@ -1,17 +1,39 @@
 {
+  "id": "/",
   "name": "Dra. Ivana Caroline Silva Bergamin | CRM/AC 3484",
-  "short_name": "Dra. Ivana Bergamin",
+  "short_name": "Dra. Ivana",
   "description": "Portfólio médico oficial, agendamento de consultas e calculadoras clínicas.",
-  "start_url": "./index.html",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0b1120",
   "theme_color": "#0284c7",
   "lang": "pt-BR",
   "icons": [
     {
+      "src": "assets/img/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/pwa-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "assets/img/favicon.svg",
-      "sizes": "64x64 128x128 256x256",
-      "type": "image/svg+xml"
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
