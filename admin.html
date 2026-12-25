@@ -2,13 +2,15 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0284c7">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Agenda Dra. Ivana">
+  <meta name="apple-mobile-web-app-title" content="Dra. Ivana">
   <title>Painel Médico | Dra. Ivana Bergamin (CRM/AC 3484)</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +22,7 @@
   <link rel="stylesheet" href="css/admin.css">
   <link rel="stylesheet" href="css/calendar.css">
   <link rel="stylesheet" href="css/instagram-studio.css">
+  <link rel="stylesheet" href="css/pwa.css">
 
   <!-- Autenticação Médica e Guarda de Rota -->
   <script src="js/auth.js"></script>
@@ -104,6 +107,9 @@
     </div>
 
     <div class="admin-sidebar-footer">
+      <button type="button" class="btn btn-sm btn-outline" data-pwa-install style="width: 100%; justify-content: center; margin-bottom: 0.5rem;">
+        📲 Instalar App
+      </button>
       <a href="index.html" class="btn btn-sm btn-outline" style="width: 100%; justify-content: center;">
         🌐 Ver Site Público
       </a>
@@ -1372,5 +1378,6 @@
   <script src="js/calendar.js"></script>
   <script src="js/instagram-studio.js"></script>
   <script src="js/profile-customizer.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>
