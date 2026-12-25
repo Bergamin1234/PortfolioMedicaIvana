@@ -2,8 +2,8 @@
  * PWA Install & Service Worker Manager — Portfólio Dra. Ivana Bergamin
  * - Registra o Service Worker mínimo (sw.js)
  * - Captura beforeinstallprompt (Android / Chrome / Edge)
- * - Exibe mini-modal de instruções no iOS (Safari)
- * - Auto-oculta botões quando aberto em modo standalone (app instalado)
+ * - Exibe bottom-sheet visual de instruções no iOS (Safari)
+ * - Auto-oculta botões e barra quando aberto em modo standalone (app instalado)
  */
 (function () {
   'use strict';
@@ -27,7 +27,6 @@
     return (iOSDevice || iPadOS) && !window.MSStream;
   }
 
-  // Captura antecipada (antes do DOMContentLoaded) para não perder o evento no Chrome/Android
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
@@ -49,7 +48,7 @@
   }
 
   function hideAllInstallUI() {
-    document.querySelectorAll('[data-pwa-install]').forEach((el) => {
+    document.querySelectorAll('[data-pwa-install], .nav-pwa-drawer-item').forEach((el) => {
       el.classList.add('pwa-hidden');
     });
     const badge = document.getElementById('pwaFloatingBadge');
@@ -62,7 +61,7 @@
       return;
     }
 
-    document.querySelectorAll('[data-pwa-install]').forEach((el) => {
+    document.querySelectorAll('[data-pwa-install], .nav-pwa-drawer-item').forEach((el) => {
       el.classList.remove('pwa-hidden');
     });
 
@@ -73,18 +72,43 @@
     }
   }
 
+  function closeMobileDrawerIfOpen() {
+    const navMenu = document.getElementById('navMenu');
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    if (navMenu && navMenu.classList.contains('open')) {
+      navMenu.classList.remove('open');
+      if (menuToggleBtn) {
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        menuToggleBtn.innerHTML = '☰';
+      }
+    }
+  }
+
   function ensureHelpModal() {
     let backdrop = document.getElementById('pwaIosModal');
     if (backdrop) return backdrop;
 
     const ios = isIOS();
+    const shareIconSvg = `
+      <svg class="pwa-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"></path>
+        <path d="m8 7 4-4 4 4"></path>
+        <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+      </svg>`;
+    const addHomeSvg = `
+      <svg class="pwa-inline-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+        <path d="M12 8v8"></path>
+        <path d="M8 12h8"></path>
+      </svg>`;
+
     const leadText = ios
       ? "Toque em Compartilhar e depois em 'Adicionar à Tela de Início'"
       : "Toque em Compartilhar (ou no menu ⋮ do navegador) e depois em 'Adicionar à Tela de Início'";
 
     const step1Text = ios
-      ? 'Na barra do Safari, toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima).'
-      : 'Abra o menu do seu navegador (ícone <strong>⋮</strong> ou <strong>Compartilhar</strong>).';
+      ? `Na barra do Safari, toque em <strong>Compartilhar</strong> ${shareIconSvg}.`
+      : 'Abra o menu do navegador (ícone <strong>⋮</strong> ou <strong>Compartilhar</strong>).';
 
     backdrop = document.createElement('div');
     backdrop.id = 'pwaIosModal';
@@ -99,14 +123,14 @@
         <div class="pwa-ios-header">
           <img src="assets/img/pwa-icon-192.png" alt="Dra. Ivana Bergamin" class="pwa-ios-icon">
           <div>
-            <h3 class="pwa-ios-title" id="pwaIosModalTitle">Instalar App no Celular</h3>
-            <p class="pwa-ios-subtitle">Acesso rápido à agenda e calculadoras</p>
+            <h3 class="pwa-ios-title" id="pwaIosModalTitle">Instalar App Dra. Ivana</h3>
+            <p class="pwa-ios-subtitle">Acesso direto à agenda, triagem e calculadoras</p>
           </div>
         </div>
         <div class="pwa-ios-lead">${leadText}</div>
         <ol class="pwa-ios-steps">
           <li><span class="pwa-step-num">1</span><span>${step1Text}</span></li>
-          <li><span class="pwa-step-num">2</span><span>Selecione <strong>Adicionar à Tela de Início</strong> (ou <strong>Instalar aplicativo</strong>) e confirme.</span></li>
+          <li><span class="pwa-step-num">2</span><span>Escolha ${addHomeSvg} <strong>Adicionar à Tela de Início</strong> (ou <strong>Instalar aplicativo</strong>) e confirme.</span></li>
         </ol>
         <button type="button" class="pwa-ios-ok-btn" data-pwa-close>Entendi</button>
       </div>
@@ -134,6 +158,8 @@
 
   async function handleInstallClick(event) {
     if (event) event.preventDefault();
+    closeMobileDrawerIfOpen();
+
     if (isStandalone()) {
       hideAllInstallUI();
       return;
@@ -164,13 +190,13 @@
     badge.id = 'pwaFloatingBadge';
     badge.className = 'pwa-floating-badge';
     badge.innerHTML = `
-      <button type="button" class="pwa-floating-trigger" aria-label="Baixar App Dra. Ivana">
-        <svg class="pwa-install-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12"></path>
-          <path d="m7 10 5 5 5-5"></path>
-          <path d="M5 21h14"></path>
-        </svg>
-        <span>Baixar App</span>
+      <img src="assets/img/pwa-icon-192.png" alt="Dra. Ivana" class="pwa-floating-app-icon">
+      <div class="pwa-floating-text">
+        <strong>Dra. Ivana Bergamin</strong>
+        <span>Instale o app na tela do celular</span>
+      </div>
+      <button type="button" class="pwa-floating-trigger" aria-label="Instalar App Dra. Ivana">
+        Instalar
       </button>
       <button type="button" class="pwa-floating-close" aria-label="Dispensar aviso de instalação" title="Fechar">×</button>
     `;
