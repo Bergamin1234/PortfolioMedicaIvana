@@ -50,42 +50,81 @@
 
 /* ==========================================================================
    BREAKPOINTS: DESKTOP MÉDIO / TABLET HORIZONTAL (<= 1180px)
-   Garante que o menu de 9 links nunca quebre em duas linhas ou aperte o logo
+   Evita translateX(100%) dentro do header com backdrop-filter (que duplicava
+   a largura da página no celular e exibia a aba "Início" fora da tela)
    ========================================================================== */
+@keyframes mobileNavFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 1180px) {
   .menu-toggle-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
   }
 
   .nav-menu {
+    display: none !important;
     position: fixed;
     top: 68px;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: auto;
+    width: 100%;
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
     background-color: var(--bg-surface);
     flex-direction: column;
-    padding: 2.5rem 1.75rem;
-    gap: 1.25rem;
-    transform: translateX(100%);
-    transition: transform var(--transition-normal);
+    align-items: stretch;
+    padding: 1rem 1.15rem calc(2.25rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.35rem;
+    transform: none !important;
     z-index: 999;
     border-top: 1px solid var(--border-subtle);
     overflow-y: auto;
     box-shadow: var(--shadow-xl);
   }
 
-  .nav-menu.open {
-    transform: translateX(0);
+  .site-header.scrolled .nav-menu {
+    top: 64px;
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
   }
 
-  .nav-link {
-    font-size: 1.15rem;
+  .nav-menu.open {
+    display: flex !important;
+    animation: mobileNavFadeIn 0.2s ease;
+  }
+
+  .nav-menu > li {
     width: 100%;
-    text-align: center;
-    padding: 0.75rem 0;
+  }
+
+  .nav-menu .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.98rem;
+    font-weight: 700;
+    width: 100%;
+    text-align: left;
+    padding: 0.72rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .nav-menu .nav-link::after {
+    display: none;
   }
 
   .header-cta-btn {
@@ -99,26 +138,59 @@
    BREAKPOINTS: MOBILE (<= 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
   .site-topbar {
     display: none;
   }
 
-  .section {
-    padding: 3.75rem 0;
+  .site-header {
+    height: 64px;
   }
 
-  .section-title {
-    font-size: 1.85rem;
+  .site-header .container {
+    padding: 0 0.9rem;
   }
 
-  .hero-title {
-    font-size: 2.45rem;
+  .nav-wrapper {
+    gap: 0.5rem;
   }
 
+  .brand-link {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .brand-crest {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brand-name {
+    font-size: 0.95rem;
+  }
+
+  .brand-crm-tag {
+    font-size: 0.65rem;
+    padding: 0.08rem 0.4rem;
+  }
+
+  .brand-status-text {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 0.38rem;
+  }
+
+  .theme-toggle-btn,
   .menu-toggle-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+    padding: 0;
   }
 
   .header-cta-btn {
@@ -126,64 +198,173 @@
   }
 
   .nav-menu {
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--bg-surface);
-    flex-direction: column;
-    padding: 2.5rem 1.75rem;
-    gap: 1.5rem;
-    transform: translateX(100%);
-    transition: transform var(--transition-normal);
-    z-index: 999;
-    border-top: 1px solid var(--border-subtle);
-    overflow-y: auto;
+    top: 64px;
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
   }
 
-  .nav-menu.open {
-    transform: translateX(0);
+  .container {
+    padding: 0 1.05rem;
   }
 
-  .nav-link {
-    font-size: 1.15rem;
-    width: 100%;
+  .section {
+    padding: 3.1rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.96rem;
+  }
+
+  .hero-section {
+    padding: 2.15rem 0 3.25rem 0;
+  }
+
+  .hero-grid {
+    gap: 2.25rem;
+  }
+
+  .hero-credentials-badge {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     text-align: center;
-    padding: 0.75rem 0;
+    gap: 0.45rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-lg);
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-role {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 7.2vw, 2.3rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-lead {
+    font-size: 0.98rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-cta-group .btn-lg {
+    width: 100%;
+    padding: 0.88rem 1.15rem;
+    font-size: 0.94rem;
+  }
+
+  .hero-visual-wrapper {
+    padding: 0.35rem 0;
+    max-width: 100%;
+  }
+
+  .hero-avatar-frame,
+  .hero-main-avatar {
+    max-width: 260px;
+  }
+
+  .floating-badge {
+    width: 100%;
+    max-width: 320px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .card,
+  .registry-card,
+  .timeline-card,
+  .project-card {
+    padding: 1.35rem !important;
+  }
+
+  .sub-registry-box {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .sub-registry-box .btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .timeline::before {
-    left: 20px;
+    left: 18px;
   }
 
   .timeline-item {
-    padding-left: 55px;
+    padding-left: 48px;
   }
 
   .timeline-node {
-    left: 4px;
+    left: 2px;
     width: 32px;
     height: 32px;
   }
 
   .scheduler-container {
-    padding: 1.75rem;
+    padding: 1.35rem;
   }
 
   .wizard-steps {
     flex-direction: row;
     gap: 0.25rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .step-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
   }
 
   .step-title {
     display: none;
   }
 
+  .calculators-tabs {
+    gap: 0.5rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .calc-tab-btn {
+    padding: 0.58rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .faq-question {
+    padding: 1.1rem 1.15rem;
+    font-size: 0.95rem;
+    gap: 0.75rem;
+  }
+
+  .faq-answer {
+    padding: 0 1.15rem;
+  }
+
   .hero-stats {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.1rem;
     text-align: center;
+    padding-top: 1.6rem;
   }
 
   .stat-item {
@@ -196,6 +377,17 @@
 
   .radio-cards-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-name {
+    font-size: 0.88rem;
+  }
+
+  .brand-crest {
+    width: 32px;
+    height: 32px;
   }
 }
 

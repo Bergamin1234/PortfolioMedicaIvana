@@ -135,16 +135,25 @@ html {
   scroll-padding-top: calc(var(--header-height) + var(--topbar-height) + 15px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--bg-body);
   color: var(--text-main);
   transition: background-color var(--transition-normal), color var(--transition-normal);
+  max-width: 100%;
   overflow-x: hidden;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+@supports (overflow-x: clip) {
+  html, body {
+    overflow-x: clip;
+  }
 }
 
 a {
